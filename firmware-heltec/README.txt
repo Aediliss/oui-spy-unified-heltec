@@ -12,7 +12,7 @@ Files:
   boot_app0.bin              OTA data                             (0xe000)
   oui-spy-unified-blue.bin   application firmware                 (0x10000)
 
-Board notes: on-board white LED on GPIO35 (reads inverted); no on-board buzzer
+Board notes: on-board white LED on GPIO35; no on-board buzzer
 or NeoPixel, so the audible/RGB alerts are silent unless you wire external parts
 to GPIO7 (buzzer) / GPIO4 (NeoPixel). The on-board OLED (SDA 17 / SCL 18 / RST 21,
 powered via Vext GPIO36) shows a live status/stats screen. Full pin map: see the

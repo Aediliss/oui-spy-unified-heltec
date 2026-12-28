@@ -1,20 +1,19 @@
-# OUI SPY
+# OUI-SPY for the Heltec WiFi LoRa 32 V4
 
-Multi-mode surveillance detection and BLE intelligence firmware for the **Heltec WiFi LoRa 32 V4** (ESP32-S3 · 16 MB flash · 2 MB PSRAM · on-board OLED).
+A port of colonelpanichacks' [OUI-SPY Unified Blue](https://github.com/colonelpanichacks/oui-spy-unified-blue) to the
+**Heltec WiFi LoRa 32 V4** (ESP32-S3, 16 MB flash, 2 MB PSRAM). It detects surveillance hardware, drones and BLE
+devices, and captures WiFi and BLE traffic. Pick one of six modes from a boot menu.
 
-One device. Six firmware modes. Select from a boot menu, reboot, and go — with a live status + stats screen on the on-board OLED.
+**The six modes are upstream's work.** The original targets the Seeed XIAO ESP32-S3. This port adds:
 
-> **This is a fork.** The original six-mode firmware is by
-> **[colonelpanichacks](https://github.com/colonelpanichacks/oui-spy-unified-blue)**
-> and targets the Seeed XIAO ESP32-S3. This repository ports it to the **Heltec
-> WiFi LoRa 32 V4** — also an ESP32-S3 — adding an on-board OLED display and the
-> Heltec pin map. Flash it with the tools included here (`flash.py` or
-> PlatformIO) — see **[Flashing](#flashing)**.
->
-> The Heltec V4 has **no on-board buzzer**, so the audible alerts are silent
-> unless you wire an external piezo (GPIO7); the OLED and the serial/web
-> dashboards are the primary feedback. All six modes are verified running on the
-> hardware.
+- a live status and stats screen on the Heltec's OLED
+- the Heltec pin map, 16 MB partition table and PSRAM settings
+- a fix for the on-board LED, which is wired the opposite way to the XIAO's
+- `flash.py` defaults and prebuilt binaries for this board
+
+It's based on upstream as of August 2026, and upstream has moved on since. All six modes have been run on a Heltec V4.
+The board has **no buzzer**, so audible alerts need an external piezo on GPIO7; the OLED and the dashboards show the
+same information.
 
 ---
 
@@ -196,7 +195,7 @@ on-board SSD1306 OLED and SX1262 LoRa (LoRa is unused by this firmware).
 
 | Function | GPIO | Notes |
 |----------|------|-------|
-| On-board LED | 35 | active-high, so it reads inverted (lit at idle) |
+| On-board LED | 35 | active-high; the firmware inverts the pin to match its active-low LED code |
 | BOOT / PRG button | 0 | hold 1.5 s to return to the selector |
 | OLED (I2C) | SDA 17 · SCL 18 · RST 21 | powered via Vext (GPIO 36) |
 | Piezo buzzer | 7 | **external only** — no on-board buzzer |
@@ -388,9 +387,9 @@ SPIFFS is kept small because it mounts unreliably on large partitions).
 
 ---
 
-## OUI-SPY Firmware Ecosystem
+## The original projects
 
-Each firmware is available as a standalone project:
+colonelpanichacks also publishes the modes as standalone firmware:
 
 | Firmware | Description | Board |
 |----------|-------------|-------|
@@ -399,15 +398,22 @@ Each firmware is available as a standalone project:
 | **[OUI-SPY Foxhunter](https://github.com/colonelpanichacks/ouispy-foxhunter)** | RSSI-based proximity tracker | ESP32-S3 |
 | **[Flock You](https://github.com/colonelpanichacks/flock-you)** | Flock Safety / Raven surveillance detection | ESP32-S3 |
 | **[Sky-Spy](https://github.com/colonelpanichacks/Sky-Spy)** | Drone Remote ID detection | ESP32-S3 / ESP32-C5 |
-| **[Remote-ID-Spoofer](https://github.com/colonelpanichacks/Remote-ID-Spoofer)** | WiFi Remote ID spoofer & simulator with swarm mode | ESP32-S3 |
-| **[OUI-SPY UniPwn](https://github.com/colonelpanichacks/Oui-Spy-UniPwn)** | Unitree robot exploitation system | ESP32-S3 |
 
 ---
 
 ## Credits
 
 - **Original firmware and the six modes:** **[colonelpanichacks](https://github.com/colonelpanichacks)** — the XIAO ESP32-S3 [OUI-SPY Unified Blue](https://github.com/colonelpanichacks/oui-spy-unified-blue) project this repository is forked from.
-- **Heltec WiFi LoRa 32 V4 port:** this fork, [Aediliss](https://github.com/Aediliss/oui-spy-unified-heltec) — ports the firmware to the Heltec V4 and adds the on-board OLED status/stats display.
+- **Flock Safety detection research:** OrdoOuroborous / [@NitekryDPaul](https://github.com/nitekry), DeFlockJoplin and [Will Greenberg](https://github.com/wgreenberg), as described above.
+- **Heltec WiFi LoRa 32 V4 port and OLED display:** [Aediliss](https://github.com/Aediliss).
+
+---
+
+## License
+
+The upstream firmware is MIT, © 2026 colonelpanichacks: see [LICENSE](LICENSE). The bundled OpenDroneID files
+(`opendroneid.c`, `opendroneid.h`, `odid_wifi.h`, `wifi.c`) are © Intel Corporation and stay under the Apache License
+2.0, as their headers state.
 
 ---
 

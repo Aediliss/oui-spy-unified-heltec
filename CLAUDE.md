@@ -14,7 +14,7 @@ and SX1262 LoRa (LoRa unused). Pins are injected via `-D` flags in
 
 | Signal | GPIO | Notes |
 |---|---|---|
-| On-board LED | 35 | active-**high** → reads inverted (lit at idle) |
+| On-board LED | 35 | active-**high**; `applyLedPolarityFix()` inverts the pad |
 | Boot/PRG button | 0 | hold 1.5–2 s → selector |
 | OLED (I2C) | SDA 17 / SCL 18 / RST 21 | powered via Vext (GPIO 36) |
 | Buzzer (PWM) | 7 | **external only** — no on-board buzzer |
@@ -99,7 +99,7 @@ Don't reuse these in mode code.
 
 ## Gotchas
 
-1. **LED**: GPIO 35, active-**high** on the Heltec — the code drives it active-low, so it reads inverted (lit at idle). Cosmetic.
+1. **LED**: GPIO 35, active-**high** on the Heltec, while the modes drive it active-low. `applyLedPolarityFix()` in `main.cpp` inverts the pad once after setup.
 2. **GPIO 21 is the OLED reset**, not an LED. OLED I2C on 17/18; USB on 19/20; Vext on 36. Don't reassign 0/17/18/19/20/21/35/36.
 3. **No on-board buzzer/NeoPixel** — buzzer (7) / NeoPixel (4) need external parts; a benign `ledc: LEDC is not initialized` may print at boot from the tone() path.
 4. **PSRAM**: `qio_qspi` (2 MB quad). Octal (`qio_opi`) would clash with GPIO 33–37 (the LED).
